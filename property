@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properti Elegan - Pilihan untuk Setiap Kelas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Dynamic background */
+        .dynamic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+            transition: background-image 1s ease-in-out;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(26, 42, 108, 0.9), rgba(44, 62, 80, 0.9));
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .property-class-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .class-tab {
+            padding: 12px 25px;
+            margin: 0 10px 10px 0;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .class-tab i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+
+        .class-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .class-tab.active {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e50);
+            color: white;
+        }
+
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 30px;
+        }
+
+        .left-content {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .left-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, #1a2a6c, #2c3e50);
+        }
+
+        .left-content h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #1a2a6c;
+            font-weight: 400;
+        }
+
+        .left-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .features {
+            margin: 30px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .feature-item i {
+            font-size: 1.5rem;
+            color: #1a2a6c;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .right-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .property-carousel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-container {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .property-image {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .property-price {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 42, 108, 0.85);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .property-price h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .property-price p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .property-class-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .class-menengah {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+        }
+
+        .class-menengah-atas {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+        }
+
+        .class-atas {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+
+        .class-mewah {
+            background: linear-gradient(135deg, #f39c12, #d35400);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: #1a2a6c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+            background: rgba(248, 249, 250, 0.9);
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ccc;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #1a2a6c;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .property-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .property-card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .property-card-content {
+            padding: 20px;
+        }
+
+        .property-card-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #1a2a6c;
+        }
+
+        .property-card-price {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+
+        .property-card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .property-card-details span {
+            display: flex;
+            align-items: center;
+        }
+
+        .property-card-details i {
+            margin-right: 5px;
+        }
+
+        .contact-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            margin-top: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #1a2a6c;
+            font-weight: 400;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: rgba(248, 249, 250, 0.9);
+            border-radius: 10px;
+            width: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .contact-item i {
+            font-size: 2.5rem;
+            color: #1a2a6c;
+            margin-bottom: 15px;
+        }
+
+        .contact-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .contact-item p {
+            color: #666;
+        }
+
+        footer {
+            background: rgba(26, 42, 108, 0.9);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .left-content, .right-content {
+                min-width: 100%;
+            }
+            
+            .carousel-container {
+                height: 300px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dynamic background -->
+    <div class="dynamic-background" id="dynamicBackground"></div>
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <header>
+            <h1>Properti Elegan</h1>
+            <p>Pilihan Properti untuk Setiap Kelas dari Menengah hingga Mewah</p>
+        </header>
+
+        <div class="property-class-tabs">
+            <div class="class-tab active" data-class="all">
+                <i class="fas fa-th-large"></i> Semua Properti
+            </div>
+            <div class="class-tab" data-class="menengah">
+                <i class="fas fa-home"></i> Kelas Menengah
+            </div>
+            <div class="class-tab" data-class="menengah-atas">
+                <i class="fas fa-building"></i> Kelas Menengah Atas
+            </div>
+            <div class="class-tab" data-class="atas">
+                <i class="fas fa-city"></i> Kelas Atas
+            </div>
+            <div class="class-tab" data-class="mewah">
+                <i class="fas fa-crown"></i> Kelas Mewah
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-content">
+                <h2>Properti untuk Setiap Gaya Hidup</h2>
+                <p>Kami menawarkan berbagai pilihan properti dari kelas menengah hingga mewah untuk memenuhi kebutuhan dan preferensi Anda. Setiap properti dirancang dengan standar kualitas tertinggi.</p>
+                
+                <div class="features">
+                    <div class="feature-item">
+                        <i class="fas fa-home"></i>
+                        <div>
+                            <h3>Desain Berkualitas</h3>
+                            <p>Arsitektur modern dengan fungsionalitas terbaik</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Lokasi Strategis</h3>
+                            <p>Dekat dengan fasilitas umum dan transportasi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h3>Keamanan Terjamin</h3>
+                            <p>Sistem keamanan 24 jam dengan teknologi canggih</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div>
+                            <h3>Harga Kompetitif</h3>
+                            <p>Nilai investasi terbaik untuk setiap kelas properti</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-content">
+                <div class="property-carousel">
+                    <div class="carousel-container" id="carouselContainer">
+                        <!-- Carousel slides will be dynamically generated here -->
+                    </div>
+                    <div class="carousel-nav">
+                        <button class="nav-btn prev"><i class="fas fa-chevron-left"></i></button>
+                        <button class="nav-btn next"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <!-- Indicators will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="property-grid" id="propertyGrid">
+            <!-- Property cards will be dynamically generated here -->
+        </div>
+        
+        <div class="contact-section">
+            <h2>Hubungi Kami</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Telepon</h3>
+                    <p>+62 812 3456 7890</p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>info@propertielegan.com</p>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Kantor Pusat</h3>
+                    <p>Jl. Kemang Raya No. 15, Jakarta</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Properti Elegan. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Background images for each class
+        const backgroundImages = {
+            all: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
+            menengah: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
+            "menengah-atas": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
+            atas: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80",
+            mewah: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+        };
+
+        // Property data organized by class
+        const propertyData = {
+            menengah: [
+                {
+                    id: 1,
+                    title: "Rumah Minimalis Modern",
+                    price: "Rp 750 Juta",
+                    class: "menengah",
+                    description: "Rumah 2 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 2,
+                    title: "Townhouse Elegan",
+                    price: "Rp 1.2 Miliar",
+                    class: "menengah",
+                    description: "Townhouse 3 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                }
+            ],
+            "menengah-atas": [
+                {
+                    id: 3,
+                    title: "Rumah Keluarga Nyaman",
+                    price: "Rp 1.5 Miliar",
+                    class: "menengah-atas",
+                    description: "Rumah 3 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 4,
+                    title: "Apartemen City View",
+                    price: "Rp 2.1 Miliar",
+                    class: "menengah-atas",
+                    description: "Apartemen 2 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                }
+            ],
+            atas: [
+                {
+                    id: 5,
+                    title: "Rumah Mewah dengan Taman",
+                    price: "Rp 3.8 Miliar",
+                    class: "atas",
+                    description: "Rumah 4 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 6,
+                    title: "Penthouse Luxe",
+                    price: "Rp 5.5 Miliar",
+                    class: "atas",
+                    description: "Penthouse 3 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                }
+            ],
+            mewah: [
+                {
+                    id: 7,
+                    title: "Villa Tepi Pantai",
+                    price: "Rp 12 Miliar",
+                    class: "mewah",
+                    description: "Villa 5 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                },
+                {
+                    id: 8,
+                    title: "Mansion Premium",
+                    price: "Rp 18 Miliar",
+                    class: "mewah",
+                    description: "Mansion 6 Kamar Tidur",
+                    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                }
+            ]
+        };
+
+        // Flatten property data for grid view
+        const allProperties = Object.values(propertyData).flat();
+
+        // Current carousel data
+        let currentCarouselData = [];
+        let currentSlide = 0;
+        let carouselInterval;
+        let currentClass = 'all';
+
+        // Function to change background
+        function changeBackground(propertyClass) {
+            const backgroundElement = document.getElementById('dynamicBackground');
+            const imageUrl = backgroundImages[propertyClass] || backgroundImages.all;
+            backgroundElement.style.backgroundImage = `url('${imageUrl}')`;
+        }
+
+        // Function to render property cards
+        function renderProperties(filterClass = 'all') {
+            const propertyGrid = document.getElementById('propertyGrid');
+            propertyGrid.innerHTML = '';
+            
+            const filteredProperties = filterClass === 'all' 
+                ? allProperties 
+                : allProperties.filter(property => property.class === filterClass);
+            
+            filteredProperties.forEach(property => {
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                card.innerHTML = `
+                    <div class="property-card-image" style="background-image: url('${property.image}')">
+                        <div class="property-class-badge class-${property.class}">
+                            ${property.class === 'menengah' ? 'Kelas Menengah' : 
+                              property.class === 'menengah-atas' ? 'Kelas Menengah Atas' : 
+                              property.class === 'atas' ? 'Kelas Atas' : 'Kelas Mewah'}
+                        </div>
+                    </div>
+                    <div class="property-card-content">
+                        <h3 class="property-card-title">${property.title}</h3>
+                        <div class="property-card-price">${property.price}</div>
+                        <div class="property-card-details">
+                            <span><i class="fas fa-bed"></i> ${property.description.includes('2') ? '2' : 
+                              property.description.includes('3') ? '3' : 
+                              property.description.includes('4') ? '4' : 
+                              property.description.includes('5') ? '5' : '6'} Kamar</span>
+                            <span><i class="fas fa-bath"></i> ${property.description.includes('2') ? '1' : 
+                              property.description.includes('3') ? '2' : 
+                              property.description.includes('4') ? '3' : 
+                              property.description.includes('5') ? '4' : '5'} Kamar Mandi</span>
+                            <span><i class="fas fa-ruler-combined"></i> ${property.class === 'menengah' ? '65-90 m²' : 
+                              property.class === 'menengah-atas' ? '75-120 m²' : 
+                              property.class === 'atas' ? '180-220 m²' : '450-680 m²'}</span>
+                        </div>
+                    </div>
+                `;
+                propertyGrid.appendChild(card);
+            });
+        }
+
+        // Function to render carousel
+        function renderCarousel(propertyClass) {
+            const carouselContainer = document.getElementById('carouselContainer');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            
+            // Clear existing slides and indicators
+            carouselContainer.innerHTML = '';
+            carouselIndicators.innerHTML = '';
+            
+            // Set current carousel data
+            if (propertyClass === 'all') {
+                // Show a mix of all classes
+                currentCarouselData = [
+                    propertyData.menengah[0],
+                    propertyData['menengah-atas'][0],
+                    propertyData.atas[0],
+                    propertyData.mewah[0]
+                ];
+            } else {
+                currentCarouselData = propertyData[propertyClass] || [];
+            }
+            
+            // Create slides
+            currentCarouselData.forEach((property, index) => {
+                const slide = document.createElement('div');
+                slide.className = `carousel-slide ${index === 0 ? 'active' : ''}`;
+                slide.innerHTML = `
+                    <div class="property-image" style="background-image: url('${property.image}')">
+                        <div class="property-class-badge class-${property.class}">
+                            ${property.class === 'menengah' ? 'Kelas Menengah' : 
+                              property.class === 'menengah-atas' ? 'Kelas Menengah Atas' : 
+                              property.class === 'atas' ? 'Kelas Atas' : 'Kelas Mewah'}
+                        </div>
+                        <div class="property-price">
+                            <h3>${property.price}</h3>
+                            <p>${property.description}</p>
+                        </div>
+                    </div>
+                `;
+                carouselContainer.appendChild(slide);
+                
+                // Create indicator
+                const indicator = document.createElement('span');
+                indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+                indicator.setAttribute('data-slide', index);
+                indicator.addEventListener('click', () => showSlide(index));
+                carouselIndicators.appendChild(indicator);
+            });
+            
+            // Reset current slide
+            currentSlide = 0;
+            
+            // Restart auto-advance
+            resetCarouselInterval();
+        }
+
+        // Function to show a specific slide
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            if (slides.length === 0) return;
+            
+            // Hide all slides
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            // Show selected slide
+            slides[index].classList.add('active');
+            indicators[index].classList.add('active');
+            
+            currentSlide = index;
+        }
+
+        // Function to show next slide
+        function nextSlide() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            if (slides.length === 0) return;
+            
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Function to show previous slide
+        function prevSlide() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            if (slides.length === 0) return;
+            
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Function to reset carousel interval
+        function resetCarouselInterval() {
+            clearInterval(carouselInterval);
+            carouselInterval = setInterval(nextSlide, 5000);
+        }
+
+        // Initialize carousel navigation
+        document.addEventListener('DOMContentLoaded', () => {
+            const prevBtn = document.querySelector('.prev');
+            const nextBtn = document.querySelector('.next');
+            
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetCarouselInterval();
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetCarouselInterval();
+            });
+            
+            // Initialize with "all" class
+            changeBackground('all');
+            renderCarousel('all');
+            renderProperties('all');
+            
+            // Class tabs functionality
+            const classTabs = document.querySelectorAll('.class-tab');
+            classTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    classTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    const filterClass = tab.getAttribute('data-class');
+                    currentClass = filterClass;
+                    
+                    // Change background
+                    changeBackground(filterClass);
+                    
+                    // Render carousel and properties
+                    renderCarousel(filterClass);
+                    renderProperties(filterClass);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
